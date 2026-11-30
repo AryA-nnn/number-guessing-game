@@ -8,7 +8,7 @@ public class GuessNumber{
         int secret = rand.nextInt(100)+1;
         int guess = 101;
         int attempts = 0;
-        while (secret != guess){
+        while (secret != guess && attempts < 7){
             attempts++;
             System.out.println("Enter your guess: ");
             guess = sc.nextInt();
@@ -19,7 +19,13 @@ public class GuessNumber{
                 System.out.println("Go Higher");
             }
         }
-        System.out.println("You've Guessed The Secret Correctly");
-        System.out.println("Your Attempts : " + attempts);
+        if (secret == guess){
+            System.out.println("You've Guessed The Secret Correctly");
+            System.out.println("Your Attempts : " + attempts);
+        }
+        else {
+            System.out.println("You Lose");
+            System.out.println("The Secret was : " + secret);
+        }
     }
 }
